@@ -1,0 +1,22 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; color:#111}
+body{margin:0;padding:12px;background:#f4f6f8;min-height:100vh}
+header{padding:8px 0}
+h1{margin:.2rem 0;font-size:1.4rem}
+.subtitle{margin:0;color:#555;font-size:0.9rem}
+.card{background:#fff;border-radius:10px;padding:12px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+button{padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff}
+button.primary{background:#0b84ff;color:#fff;border:none}
+.vehicle{border-top:1px solid #eee;padding:8px 0}
+.v-head{display:flex;justify-content:space-between;align-items:center}
+.v-name{margin:0;font-size:1rem}
+.v-actions button{margin-left:6px}
+.v-meta{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.history{margin-top:8px}
+.histList{padding-left:18px;margin:0}
+.maint-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.maint-grid label{display:flex;flex-direction:column;font-size:0.9rem}
+.maint-add{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.maintList{padding-left:18px;margin:0}
+input[type=number]{width:90px;padding:6px;border-radius:6px;border:1px solid #ddd}
+input[type=date]{padding:6px;border-radius:6px;border:1px solid #ddd}
+@media(min-width:720px){.maint-grid{grid-template-columns:repeat(4,1fr)}}

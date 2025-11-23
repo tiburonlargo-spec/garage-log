@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Garage Log — Registro de usos y mantenimiento</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Garage Log</h1>
+    <p class="subtitle">Registra usos y mantenimientos. Instalable en móvil (PWA).</p>
+  </header>
+
+  <main>
+    <section id="controls" class="card">
+      <label>Intervalo por defecto (días): <input id="defaultThreshold" type="number" min="1" value="30"></label>
+      <button id="addVehicleBtn" class="primary">Añadir vehículo +</button>
+      <button id="exportBtn">Exportar CSV</button>
+      <button id="exportAllBtn">Exportar JSON (backup)</button>
+      <button id="importBtn">Importar CSV/JSON</button>
+      <input id="importFile" type="file" accept=".csv,.json" style="display:none">
+    </section>
+
+    <section id="vehicles" class="card"></section>
+
+    <section id="overdue" class="card">
+      <h2>Vehículos con más de X días</h2>
+      <ul id="overdueList"></ul>
+    </section>
+  </main>
+
+  <template id="vehicleTpl">
+    <article class="vehicle">
+      <div class="v-head">
+        <h3 class="v-name"></h3>
+        <div class="v-actions">
+          <button class="logBtn">Hecho hoy</button>
+          <button class="historyBtn">Historial</button>
+          <button class="maintBtn">Mantenimiento</button>
+        </div>
+      </div>
+      <div class="v-meta">
+        <label>Umbral (días): <input class="thresholdInput" type="number" min="1"></label>
+        <button class="editBtn">Editar nombre</button>
+        <button class="deleteBtn">Borrar</button>
+      </div>
+
+      <div class="history" style="display:none;">
+        <h4>Historial de usos</h4>
+        <ul class="histList"></ul>
+      </div>
+
+      <div class="maintenance" style="display:none;">
+        <h4>Mantenimiento periódico</h4>
+        <div class="maint-grid">
+          <label>Aceite: <input class="m-oil-date" type="date"><input class="m-oil-km" type="number" placeholder="km"></label>
+          <label>Filtro aceite: <input class="m-fo-date" type="date"><input class="m-fo-km" type="number" placeholder="km"></label>
+          <label>Filtro aire: <input class="m-fa-date" type="date"><input class="m-fa-km" type="number" placeholder="km"></label>
+          <label>Filtro combustible: <input class="m-ff-date" type="date"><input class="m-ff-km" type="number" placeholder="km"></label>
+          <label>Filtro habitáculo: <input class="m-fc-date" type="date"><input class="m-fc-km" type="number" placeholder="km"></label>
+          <label>Distribución: <input class="m-dist-date" type="date"><input class="m-dist-km" type="number" placeholder="km"></label>
+          <label>Líquido frenos: <input class="m-brake-date" type="date"></label>
+          <label>Refrigerante: <input class="m-cool-date" type="date"><input class="m-cool-km" type="number" placeholder="km"></label>
+          <label>Aceite caja/dif: <input class="m-gear-date" type="date"><input class="m-gear-km" type="number" placeholder="km"></label>
+          <label>ITV: <input class="m-itv-date" type="date"></label>
+        </div>
+        <button class="saveMaintBtn">Guardar mantenimiento</button>
+
+        <h4>Reparaciones / Cambios importantes</h4>
+        <div class="maint-add">
+          <input class="newMaintTitle" placeholder="Descripción (ej: bomba de agua)">
+          <input class="newMaintDate" type="date">
+          <input class="newMaintKm" type="number" placeholder="km">
+          <input class="newMaintCost" type="number" placeholder="coste €">
+          <input class="newMaintNotes" placeholder="Notas">
+          <button class="addMaintItemBtn">Añadir</button>
+        </div>
+        <ul class="maintList"></ul>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
